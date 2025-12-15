@@ -43,7 +43,7 @@ jobs:
           test -f dist/options/options.js
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: extension-dist
           path: dist/
@@ -79,7 +79,7 @@ jobs:
         run: npm test -- --coverage
 
       - name: Upload test coverage
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         if: always()
         with:
           name: coverage
@@ -117,7 +117,7 @@ jobs:
         run: echo "version=$(npm ls playwright --json | jq -r .dependencies.playwright.version)" >> $GITHUB_OUTPUT
 
       - name: Cache Playwright binaries
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
@@ -135,7 +135,7 @@ jobs:
           CI: true
 
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         if: always()
         with:
           name: playwright-report
@@ -143,7 +143,7 @@ jobs:
           retention-days: 30
 
       - name: Upload test results
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         if: always()
         with:
           name: test-results
@@ -178,7 +178,7 @@ jobs:
           cd ..
 
       - name: Upload release artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: extension-release
           path: extension.zip
