@@ -35,7 +35,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@types/chrome": "^0.1.32",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.10.1",
+    "@types/node": "^25.0.2",
     "@typescript-eslint/eslint-plugin": "^8.48.1",
     "@typescript-eslint/parser": "^8.46.4",
     "canvas": "^3.2.0",
